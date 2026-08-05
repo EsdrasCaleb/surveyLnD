@@ -41,9 +41,9 @@ const SurveyForm = ({ data, setData, uid, onAnswer }) => {
         );
         filteredValues['uid'] = uid;
 
-        const body_request = JSON.stringify(filteredValues);
-
-        const url = 'https://script.google.com/macros/s/AKfycbx9ACJYu6-xBE1rOHlGLJYPo11yiD58SClFfvGHA_tWQxjmm0NXZoFjcqm9Ej1x75ne/exec';
+        // const body_request = JSON.stringify(filteredValues);
+        //
+        // const url = 'https://script.google.com/macros/s/AKfycbx9ACJYu6-xBE1rOHlGLJYPo11yiD58SClFfvGHA_tWQxjmm0NXZoFjcqm9Ej1x75ne/exec';
         //DEBUG ETICA
         //
         // try {
@@ -126,7 +126,7 @@ const SurveyForm = ({ data, setData, uid, onAnswer }) => {
                 </Space>
                 <Form.Item
                     name="unity_experience"
-                    rules={[{ required: true, message: t('survey.common.required_option') }]}
+                    rules={[{ required: false, message: t('survey.common.required_option') }]}
                     label={(index++)+"-"+t('survey.unity_experience')}
                 >
                     <InputNumber />
@@ -135,7 +135,7 @@ const SurveyForm = ({ data, setData, uid, onAnswer }) => {
                 <Form.Item
                     name="project_used"
                     label={(index++) + "-" + t('survey.project_used')}
-                    rules={[{ required: true, message: t('survey.common.required_option') }]}
+                    rules={[{ required: false, message: t('survey.common.required_option') }]}
                 >
                     <Checkbox.Group className="flex-column">
                         <Checkbox value="academic">{t('survey.project_types.academic')}</Checkbox>
@@ -151,7 +151,7 @@ const SurveyForm = ({ data, setData, uid, onAnswer }) => {
                     <Form.Item
                         name="project_used_other"
                         label={(index - 1) + "a-" + t('survey.common.other_describe')}
-                        rules={[{ required: true, message: t('survey.common.required_describe') }]}
+                        rules={[{ required: false, message: t('survey.common.required_describe') }]}
                     >
                         <Input />
                     </Form.Item>
@@ -160,7 +160,7 @@ const SurveyForm = ({ data, setData, uid, onAnswer }) => {
                 <Form.Item
                     name="automated_testing_experience"
                     label={(index++) + "-" + t('survey.automated_testing_experience')}
-                    rules={[{ required: true, message: t('survey.common.required_option') }]}
+                    rules={[{ required: false, message: t('survey.common.required_option') }]}
                 >
                     <Radio.Group className="flex-column">
                         <Radio value="never">
@@ -193,7 +193,7 @@ const SurveyForm = ({ data, setData, uid, onAnswer }) => {
                     <Form.Item
                         name="automated_testing_experience_other"
                         label={(index - 1) + "a-" + t('survey.common.other_describe')}
-                        rules={[{ required: true, message: t('survey.common.required_describe') }]}
+                        rules={[{ required: false, message: t('survey.common.required_describe') }]}
                     >
                         <Input />
                     </Form.Item>
@@ -202,7 +202,7 @@ const SurveyForm = ({ data, setData, uid, onAnswer }) => {
                 <Form.Item
                     name="cloud_models"
                     label={(index++) + "-" + t('survey.cloud_models')}
-                    rules={[{ required: true, message: t('survey.common.required_option') }]}
+                    rules={[{ required: false, message: t('survey.common.required_option') }]}
                 >
                     <Checkbox.Group className="flex-column"  onChange={(values) => {
                         const hasNone = values.includes("none");
@@ -229,7 +229,7 @@ const SurveyForm = ({ data, setData, uid, onAnswer }) => {
                     <Form.Item
                         name="cloud_models_other"
                         label={(index - 1) + "a-" + t('survey.common.other_describe')}
-                        rules={[{ required: true, message: t('survey.common.required_describe') }]}
+                        rules={[{ required: false, message: t('survey.common.required_describe') }]}
                     >
                         <Input />
                     </Form.Item>
@@ -238,7 +238,7 @@ const SurveyForm = ({ data, setData, uid, onAnswer }) => {
                 <Form.Item
                     name="local_models"
                     label={(index++) + "-" + t('survey.local_models')}
-                    rules={[{ required: true, message: t('survey.common.required_option') }]}
+                    rules={[{ required: false, message: t('survey.common.required_option') }]}
                 >
                     <Checkbox.Group
                         className="flex-column"
@@ -281,7 +281,7 @@ const SurveyForm = ({ data, setData, uid, onAnswer }) => {
                     <Form.Item
                         name="local_models_other"
                         label={(index - 1) + "a-" + t("survey.common.other_describe")}
-                        rules={[{ required: true, message: t("survey.common.required_describe") }]}
+                        rules={[{ required: false, message: t("survey.common.required_describe") }]}
                     >
                         <Input />
                     </Form.Item>
@@ -291,7 +291,7 @@ const SurveyForm = ({ data, setData, uid, onAnswer }) => {
                 <Form.Item
                     name="easy_to_use"
                     label={(index++) + "-" + t("survey.easy_to_use")}
-                    rules={[{ required: true, message: t("survey.common.required_option") }]}
+                    rules={[{ required: false, message: t("survey.common.required_option") }]}
                 >
                     <Radio.Group className="flex-column">
                         <Radio value={1}>{t("survey.common.likert.1")}</Radio>
@@ -305,7 +305,7 @@ const SurveyForm = ({ data, setData, uid, onAnswer }) => {
                 <Form.Item
                     name="helped_create_tests"
                     label={(index++) + "-" + t("survey.helped_create_tests")}
-                    rules={[{ required: true, message: t("survey.common.required_option") }]}
+                    rules={[{ required: false, message: t("survey.common.required_option") }]}
                 >
                     <Radio.Group className="flex-column">
                         <Radio value={1}>{t("survey.common.likert.1")}</Radio>
@@ -319,7 +319,7 @@ const SurveyForm = ({ data, setData, uid, onAnswer }) => {
                 <Form.Item
                     name="tests_required_few_changes"
                     label={(index++) + "-" + t("survey.tests_required_few_changes")}
-                    rules={[{ required: true, message: t("survey.common.required_option") }]}
+                    rules={[{ required: false, message: t("survey.common.required_option") }]}
                 >
                     <Radio.Group className="flex-column">
                         <Radio value={1}>{t("survey.common.likert.1")}</Radio>
@@ -333,7 +333,7 @@ const SurveyForm = ({ data, setData, uid, onAnswer }) => {
                 <Form.Item
                     name="write_more_tests"
                     label={(index++) + "-" + t("survey.write_more_tests")}
-                    rules={[{ required: true, message: t("survey.common.required_option") }]}
+                    rules={[{ required: false, message: t("survey.common.required_option") }]}
                 >
                     <Radio.Group className="flex-column">
                         <Radio value={1}>{t("survey.common.likert.1")}</Radio>
@@ -347,7 +347,7 @@ const SurveyForm = ({ data, setData, uid, onAnswer }) => {
                 <Form.Item
                     name="encouraged_pipeline"
                     label={(index++) + "-" + t("survey.encouraged_pipeline")}
-                    rules={[{ required: true, message: t("survey.common.required_option") }]}
+                    rules={[{ required: false, message: t("survey.common.required_option") }]}
                 >
                     <Radio.Group className="flex-column">
                         <Radio value={1}>{t("survey.common.likert.1")}</Radio>
@@ -361,7 +361,7 @@ const SurveyForm = ({ data, setData, uid, onAnswer }) => {
                 <Form.Item
                     name="saved_time"
                     label={(index++) + "-" + t("survey.saved_time")}
-                    rules={[{ required: true, message: t("survey.common.required_option") }]}
+                    rules={[{ required: false, message: t("survey.common.required_option") }]}
                 >
                     <Radio.Group className="flex-column">
                         <Radio value={1}>{t("survey.common.likert.1")}</Radio>
@@ -375,7 +375,7 @@ const SurveyForm = ({ data, setData, uid, onAnswer }) => {
                 <Form.Item
                     name="helped_find_bugs"
                     label={(index++) + "-" + t("survey.helped_find_bugs")}
-                    rules={[{ required: true, message: t("survey.common.required_option") }]}
+                    rules={[{ required: false, message: t("survey.common.required_option") }]}
                 >
                     <Radio.Group className="flex-column">
                         <Radio value={1}>{t("survey.common.likert.1")}</Radio>
@@ -391,7 +391,7 @@ const SurveyForm = ({ data, setData, uid, onAnswer }) => {
                         <Form.Item
                             name="bugs_found_count"
                             label={(index - 1) + "a-" + t("survey.bugs_found_count")}
-                            rules={[{ required: true, message: t("survey.common.required_option") }]}
+                            rules={[{ required: false, message: t("survey.common.required_option") }]}
                         >
                             <InputNumber
                                 min={1}
@@ -402,7 +402,7 @@ const SurveyForm = ({ data, setData, uid, onAnswer }) => {
                         <Form.Item
                             name="bugs_found_example"
                             label={(index - 1) + "b-" + t("survey.bugs_found_example")}
-                            rules={[{ required: true, message: t("survey.common.required_describe") }]}
+                            rules={[{ required: false, message: t("survey.common.required_describe") }]}
                         >
                             <Input.TextArea rows={4} />
                         </Form.Item>
@@ -412,7 +412,7 @@ const SurveyForm = ({ data, setData, uid, onAnswer }) => {
                 <Form.Item
                     name="continue_using"
                     label={(index++) + "-" + t("survey.continue_using")}
-                    rules={[{ required: true, message: t("survey.common.required_option") }]}
+                    rules={[{ required: false, message: t("survey.common.required_option") }]}
                 >
                     <Radio.Group className="flex-column">
                         <Radio value={1}>{t("survey.common.likert.1")}</Radio>
@@ -426,7 +426,7 @@ const SurveyForm = ({ data, setData, uid, onAnswer }) => {
                 <Form.Item
                     name="recommend_tool"
                     label={(index++) + "-" + t("survey.recommend_tool")}
-                    rules={[{ required: true, message: t("survey.common.required_option") }]}
+                    rules={[{ required: false, message: t("survey.common.required_option") }]}
                 >
                     <Radio.Group className="flex-column">
                         <Radio value={1}>{t("survey.common.likert.1")}</Radio>
@@ -460,7 +460,7 @@ const SurveyForm = ({ data, setData, uid, onAnswer }) => {
                     <Form.Item
                         name="software_engineering_areas_other"
                         label={(index - 1) + "a-" + t("survey.common.other_describe")}
-                        rules={[{ required: true, message: t("survey.common.required_describe") }]}
+                        rules={[{ required: false, message: t("survey.common.required_describe") }]}
                     >
                         <Input />
                     </Form.Item>

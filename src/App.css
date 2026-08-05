@@ -71,3 +71,60 @@
         margin-bottom: 16px;
     }
 }
+
+@page {
+    size: A4 portrait;
+    margin: 10mm;
+}
+
+@media print {
+
+    html,
+    body {
+        margin: 0 ;
+        padding: 0.5em ;
+        background: white ;
+    }
+
+    .rsc-print {
+        width: 100% ;
+        max-width: none ;
+        margin: 0 ;
+        padding: 1;
+
+        font-family: Arial, Helvetica, sans-serif ;
+        font-size: 15pt ;
+        line-height: 1.18 ;
+
+        color: black ;
+        background: white ;
+    }
+
+    .rsc-print .rsc-title {
+        font-size: 18pt ;
+        line-height: 1.15 ;
+        margin-top: 0 ;
+        margin-bottom: 10px ;
+        text-align: center ;
+    }
+
+    .rsc-print .rsc-paragraph {
+        font-size: 15pt ;
+        line-height: 1.18 ;
+        margin-top: 0 ;
+        margin-bottom: 6px ;
+        text-align: justify ;
+    }
+
+    .rsc-print strong {
+        font-weight: 700 ;
+    }
+
+    .rsc-print code {
+        font-size: 12pt ;
+    }
+
+    .rsc-print-hide {
+        display: none ;
+    }
+}

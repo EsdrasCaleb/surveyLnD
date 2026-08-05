@@ -12,6 +12,7 @@
     "postbuild": "cp -r src/locales dist/locales"
   },
   "dependencies": {
+    "@react-pdf/renderer": "^4.5.1",
     "antd": "^5.26.1",
     "i18n-iso-countries": "^7.14.0",
     "i18next": "^25.2.1",
@@ -20,7 +21,7 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-i18next": "^15.5.3",
-    "react-router-dom": "^7.18.1",
+    "react-router-dom": "^7.11.0",
     "react-to-print": "^3.3.0",
     "uuid": "^11.1.0"
   },

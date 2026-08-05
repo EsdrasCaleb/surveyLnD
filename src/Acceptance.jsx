@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
     Typography,
     Tooltip,
@@ -12,8 +12,7 @@ import {
     ArrowRightOutlined
 } from "@ant-design/icons";
 import { useTranslation } from "react-i18next";
-import {useRef} from "react";
-import {useReactToPrint} from "react-to-print";
+import { useReactToPrint } from "react-to-print";
 
 export default function Acceptance({
                                        onAccept,
@@ -39,7 +38,8 @@ export default function Acceptance({
 
     return (
         <div style={{ maxWidth: 800, margin: "0 auto", padding: 24 }}>
-            <div ref={contentRef}>
+
+            {/* Conteúdo normal da tela */}
             <Typography.Title>
                 {t("consent.title")}
                 <Tooltip title={t("consent.helper")}>
@@ -66,7 +66,7 @@ export default function Acceptance({
                     />
                 </Typography.Paragraph>
             ))}
-            </div>
+
             <div
                 style={{
                     marginTop: 24,
@@ -109,6 +109,32 @@ export default function Acceptance({
                     </Button>
                 </Space>
             </Space>
+
+            {/* Documento usado exclusivamente para impressão */}
+            <div style={{ display: "none" }}>
+                <div
+                    ref={contentRef}
+                    className="rsc-print"
+                >
+                    <Typography.Title className="rsc-title">
+                        {t("consent.title")}
+                    </Typography.Title>
+
+                    {paragraphs.map((p, idx) => (
+                        <Typography.Paragraph
+                            key={idx}
+                            className="rsc-paragraph"
+                        >
+                            <span
+                                dangerouslySetInnerHTML={{
+                                    __html: p,
+                                }}
+                            />
+                        </Typography.Paragraph>
+                    ))}
+                </div>
+            </div>
+
         </div>
     );
 }

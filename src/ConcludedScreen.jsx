@@ -1,8 +1,8 @@
-import {Typography, Button, Divider, Space, Tooltip} from 'antd';
+import { Typography, Button, Space, Divider } from 'antd';
 import { useTranslation } from 'react-i18next';
-import {useRef} from "react";
-import {useReactToPrint} from "react-to-print";
-import {DownloadOutlined, QuestionCircleOutlined} from "@ant-design/icons";
+import { useRef } from 'react';
+import { useReactToPrint } from 'react-to-print';
+import { DownloadOutlined } from '@ant-design/icons';
 
 const { Title, Paragraph } = Typography;
 
@@ -11,64 +11,82 @@ export default function ConcludedScreen({ uid, onChangeAnswers }) {
     const contentRef = useRef();
 
     const reactToPrint = useReactToPrint({
-        contentRef: contentRef,
+        contentRef,
     });
-    const paragraphs = t("consent.paragraphs", {
+
+    const paragraphs = t('consent.paragraphs', {
         returnObjects: true,
     });
 
-
     return (
-<>
-    <Title>{t('thankyou.title')}</Title>
-    <Paragraph>{t('thankyou.text')}</Paragraph>
-        {uid?<Paragraph>{t('thankyou.removal', { uid })}</Paragraph>:''}
+        <>
+            {/* Conteúdo normal da tela */}
+            <Title>{t('thankyou.title')}</Title>
 
-    <Space direction="vertical" style={{ width: '100%' }}>
-        <Button block onClick={onChangeAnswers}>
-            {t('thankyou.change')}
-        </Button>
-        <Button
-            icon={<DownloadOutlined />}
-            onClick={reactToPrint}
-        >
-            {t("download_rsc")}
-        </Button>
-    </Space>
-    <div style={{ display: "none" }}>
-        <div ref={contentRef}>
-            <Typography.Title>
-                {t("consent.title")}
-                <Tooltip title={t("consent.helper")}>
-                    <QuestionCircleOutlined
-                        style={{
-                            color: "red",
-                            fontSize: 24,
-                            verticalAlign: "text-top",
-                            marginLeft: 8,
-                        }}
-                    />
-                </Tooltip>
-            </Typography.Title>
+            <Paragraph>{t('thankyou.text')}</Paragraph>
 
-            {paragraphs.map((p, idx) => (
-                <Typography.Paragraph
-                    key={idx}
-                    style={{ marginBottom: 16 }}
+            <Paragraph>
+                <strong>{t('thankyou.uidTitle')}</strong>
+                <br />
+                <code>{uid}</code>
+            </Paragraph>
+
+            <Paragraph>{t('thankyou.uidDescription')}</Paragraph>
+
+            <Paragraph>{t('thankyou.removal')}</Paragraph>
+
+            <Space direction="vertical" style={{ width: '100%' }}>
+                <Button block onClick={onChangeAnswers}>
+                    {t('thankyou.change')}
+                </Button>
+
+                <Button
+                    icon={<DownloadOutlined />}
+                    onClick={reactToPrint}
                 >
-                    <span
-                        dangerouslySetInnerHTML={{
-                            __html: p,
-                        }}
-                    />
-                </Typography.Paragraph>
-            ))}
-            <Divider />
-            <Typography.Paragraph>
-                {t("thankyou.removal", { uid })}
-            </Typography.Paragraph>
-        </div>
-    </div>
-</>
-);
+                    {t('download_rsc')}
+                </Button>
+            </Space>
+
+            {/* Documento usado exclusivamente para impressão */}
+            <div style={{ display: 'none' }}>
+                <div ref={contentRef} className="rsc-print">
+
+                    <Title className="rsc-title">
+                        {t('consent.title')}
+                    </Title>
+
+                    {paragraphs.map((p, idx) => (
+                        <Paragraph
+                            key={idx}
+                            className="rsc-paragraph"
+                        >
+                            <span
+                                dangerouslySetInnerHTML={{
+                                    __html: p,
+                                }}
+                            />
+                        </Paragraph>
+                    ))}
+
+                    <Divider />
+
+                    <Paragraph className="rsc-paragraph">
+                        <strong>{t('thankyou.uidTitle')}</strong>
+                        <br />
+                        <code>{uid}</code>
+                    </Paragraph>
+
+                    <Paragraph className="rsc-paragraph">
+                        {t('thankyou.uidDescription')}
+                    </Paragraph>
+
+                    <Paragraph className="rsc-paragraph">
+                        {t('thankyou.removal', { uid })}
+                    </Paragraph>
+
+                </div>
+            </div>
+        </>
+    );
 }
