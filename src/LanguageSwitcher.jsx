@@ -38,17 +38,6 @@ const LanguageSwitcher = ({ i18n, data, setData, showShareBrowser = true }) => {
 
     return (
         <>
-            <Alert
-                type="warning"
-                showIcon
-                message={t("temp_message")}
-                style={{
-                    marginBottom: 12,
-                    maxWidth: 900,
-                    marginLeft: "auto",
-                    marginRight: "auto",
-                }}
-            />
             <Flex className="flex" gap="middle" justify="center" orientation="horizontal">
                 <Typography.Text strong={5} > {t("studyname")}</Typography.Text>
                 <Select
