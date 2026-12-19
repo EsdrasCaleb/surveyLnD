@@ -109,6 +109,7 @@
       "cursor": "Cursor",
       "grok": "Grok",
       "mistralai": "Mistral AI",
+      "nvidia": "Nvidia Nim",
       "deepseek": "DeepSeek",
       "perplexity": "Perplexity",
       "none": "None"

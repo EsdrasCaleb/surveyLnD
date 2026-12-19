@@ -218,6 +218,7 @@ const SurveyForm = ({ data, setData, uid, onAnswer }) => {
                         <Checkbox disabled={data['cloud_models']?.includes('none')}  value="cursor">{t('survey.cloud_model_options.cursor')}</Checkbox>
                         <Checkbox disabled={data['cloud_models']?.includes('none')}  value="grok">{t('survey.cloud_model_options.grok')}</Checkbox>
                         <Checkbox disabled={data['cloud_models']?.includes('none')}  value="mistralai">{t('survey.cloud_model_options.mistralai')}</Checkbox>
+                        <Checkbox disabled={data['cloud_models']?.includes('none')}  value="nvidia">{t('survey.cloud_model_options.nvidia')}</Checkbox>
                         <Checkbox disabled={data['cloud_models']?.includes('none')}  value="deepseek">{t('survey.cloud_model_options.deepseek')}</Checkbox>
                         <Checkbox disabled={data['cloud_models']?.includes('none')}  value="perplexity">{t('survey.cloud_model_options.perplexity')}</Checkbox>
                         <Checkbox value="none">{t('survey.cloud_model_options.none')}</Checkbox>
